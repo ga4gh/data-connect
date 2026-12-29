@@ -14,7 +14,7 @@ The standard provides a mechanism for:
 It is **not** in the scope of the standard to:
 
 - Define said data models.
-  - Data Connect relies on other efforts in GA4GH (e.g. [GA4GH SchemaBlocks](https://schemablocks.org/)), as well as outside implementers.
+  - Data Connect relies on other efforts in GA4GH, as well as outside implementers.
 
 For more information:
 
@@ -37,7 +37,7 @@ Data Connect, formerly known as _GA4GH Search_, is this general-purpose middlewa
 ## Benefits
 
 - **Interoperable**. Simple, interoperable, uniform mechanism to publish, discover, and search biomedical data.
-- **Flexible**. Works with any data that can be serialized as an array of JSON objects. Recommends the use of [GA4GH SchemaBlocks](https://schemablocks.org/) data models, but allows custodians to specify their own data models to make their data available without extensive ETL transformations.
+- **Flexible**. Works with any data that can be serialized as an array of JSON objects. Allows custodians to specify their own data models to make their data available without extensive ETL transformations.
 - **Supports federation**. Serves as a general-purpose framework for building federatable search-based applications across multiple implementations. Federations reference common schemas and properties.
 - **Minimal by design**. The API is purposely kept minimal so that the barriers to publishing existing data are as small as possible.
 - **Backend agnostic**. It is possible to implement the API across a large variety of backend datastores.

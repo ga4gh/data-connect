@@ -90,7 +90,6 @@ Data types mentioned in the responses include:
 In terms of how to represent these types in the API, there are a few
 suggestions:
 
-* Schema Blocks from GA4GH
 * schema.org from W3C and the related DCAT project
 * DATS (a joint collaboration funded by NIH)
 

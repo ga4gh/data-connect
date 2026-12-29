@@ -292,17 +292,19 @@ Clients can use the attribute meanings to:
 This system of identifying types through reference URLs is amenable to building up cross-references. With a rich set of cross-references, a Data Connect API client can help join up data from sources that use different nomenclatures, and link concepts to external ontologies.
 
 
+URLs under example.org in this specification are illustrative placeholders, not hosted schemas. Implementations should use URLs that resolve to valid JSON Schema definitions.
+
 ### Example: Semantic Data Types on a Table
 
-Assume the following JSON Schema is published at https://schemablocks.org/schemas/playground/current/BloodGroup.json:
+Assume the following JSON Schema is published at https://example.org/schemas/playground/current/BloodGroup.json:
 
 ```
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://schemablocks.org/schemas/playground/current/BloodGroup.json",
+  "$id": "https://example.org/schemas/playground/current/BloodGroup.json",
   "allOf": [
     {
-      "$ref": "https://schemablocks.org/schemas/sb-phenopackets/v1.0.0/OntologyClass.json#/properties"
+      "$ref": "https://example.org/schemas/ontology-class.json#/properties"
     },
     {
       "properties": {
@@ -338,14 +340,14 @@ Assume the following JSON Schema is published at https://schemablocks.org/schema
 Then data exposed through Data Connect API could refer to the concept of “ABO Blood Group” as:
 
 ```
-"$ref": "https://schemablocks.org/schemas/playground/current/BloodGroup.json"
+"$ref": "https://example.org/schemas/playground/current/BloodGroup.json"
 ```
 
-SchemaBlocks is the recommended repository for centrally defined types, but any URL that points to a valid JSON Schema definition is acceptable. In many cases, the quickest route to publishing data will be to translate existing data dictionaries into JSON Schema and publish those alongside the dataset. However, the dataset will provide greater utility to its consumers if concepts are mapped to SchemaBlocks definitions where possible.
+Any URL that points to a valid JSON Schema definition is acceptable. In many cases, the quickest route to publishing data will be to translate existing data dictionaries into JSON Schema and publish those alongside the dataset. However, the dataset will provide greater utility to its consumers if concepts are mapped to shared, externally defined schema concepts where possible.
 
 #### Identifiers
 
-Many columns in datasets will contain identifiers of related objects. The descriptions for such columns should provide machine actionable information about the type of identifiers used. The general purpose CURIE SchemaBlock may be used https://schemablocks.org/schemas/sb-vr-spec/current/Curie.json.  Preferably the column description should indicate the specific CURIE prefix (namespace) for the identifiers. This should cover both the use case where the values in the described table are prefixed, and the use case where they are not. In either case, the identifier name space provided in the column metadata allows simple identification of what other resources the column can be linked to.
+Many columns in datasets will contain identifiers of related objects. The descriptions for such columns should provide machine actionable information about the type of identifiers used. A JSON Schema definition describing the CURIE format may be used. Preferably, the column description should indicate the specific CURIE prefix (namespace) for the identifiers. This should cover both the use case where the values in the described table are prefixed, and the use case where they are not. In either case, the identifier name space provided in the column metadata allows simple identification of what other resources the column can be linked to.
 
 #### DRS Identifiers
 
@@ -360,7 +362,7 @@ When submitting an SQL query to the /search endpoint, the tool generating the qu
 
 ```
 SELECT ga4gh_type(
-  t.age, '$ref:https://schemablocks.org/schemas/sb-phenopackets/current/Age.json#properties/age') AS age
+  t.age, '$ref:https://example.org/schemas/age.json#properties/age') AS age
 FROM mytable t
 WHERE t.age > 18
 ```
@@ -382,7 +384,7 @@ with data errors corrected, and types mapped to externally defined schema concep
 
 ```
 select
-    ga4gh_type(id, '$ref:https://schemablocks.org/schemas/sb-phenopackets/current/Person.json#properties/individualId') as id,
+    ga4gh_type(id, '$ref:https://example.org/schemas/person.json#properties/individualId') as id,
     ga4gh_type(
         case when blood_type = '' then null
         else cast(row(
@@ -401,7 +403,7 @@ select
         )
         as row(id varchar, label varchar))
     end,
-    '$ref:https://schemablocks.org/schemas/playground/current/BloodGroup.json') as blood_group
+    '$ref:https://example.org/schemas/playground/current/BloodGroup.json') as blood_group
 from pgpc.public.participant
 ```
 
@@ -414,10 +416,10 @@ The Data Connect service responds with the following table:
     "$schema": "http://json-schema.org/draft-07/schema#",
     "properties": {
       "id": {
-        "$ref": "https://schemablocks.org/schemas/sb-phenopackets/current/Person.json#properties/individualId"
+        "$ref": "https://example.org/schemas/person.json#properties/individualId"
       },
       "blood_group": {
-        "$ref": "https://schemablocks.org/schemas/playground/current/BloodGroup.json"
+        "$ref": "https://example.org/schemas/playground/current/BloodGroup.json"
       }
     }
   },
@@ -668,7 +670,7 @@ Here is a detailed example of a directory full of Phenopacket files exposed as a
         "description": "An identifier specific for this phenopacket"
     },
       "phenopacket": {
-        "$ref": "https://schemablocks.org/schemas/sb-phenopackets/current/Phenopacket.json"
+        "$ref": "https://example.org/schemas/phenopacket.json"
       }
     }
   }
@@ -691,7 +693,7 @@ Here is a detailed example of a directory full of Phenopacket files exposed as a
         "description": "An identifier specific for this phenopacket"
       },
       "phenopacket": {
-        "$ref": "https://schemablocks.org/schemas/sb-phenopackets/current/Phenopacket.json"
+        "$ref": "https://example.org/schemas/phenopacket.json"
       }
     }
   },
